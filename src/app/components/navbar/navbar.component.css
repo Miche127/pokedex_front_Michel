@@ -1,0 +1,49 @@
+/* --- TOOLBAR POKÉDEX --- */
+.pokedex-toolbar {
+  background: linear-gradient(135deg, #14161d 0%, #1f232e 100%) !important;
+  border-bottom: 3px solid #ff4757; /* Línea de acento Rojo Pokédex */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  padding: 0 30px !important;
+  height: 64px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* Contenedor Flex para alinear Icono + Texto */
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- ICONO DE POKÉBOLA --- */
+.pokedex-icon {
+  color: #ffcb05 !important; /* Amarillo Pika */
+  font-size: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  filter: drop-shadow(0 0 8px rgba(255, 203, 5, 0.4)); /* Resplandor suave */
+  transition: transform 0.4s ease;
+}
+
+/* Efecto al pasar el cursor sobre la barra: gira la Pokébola */
+.pokedex-toolbar:hover .pokedex-icon {
+  transform: rotate(180deg);
+}
+
+/* --- TEXTO DEL TÍTULO --- */
+.titulo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  /* Degradado metálico/neón en el texto */
+  background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Sombra de texto suave */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}

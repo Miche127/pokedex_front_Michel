@@ -1,0 +1,125 @@
+<mat-card class="pokemon-card">
+    <mat-card-header>
+        <mat-card-title>
+            {{ pokemon ? 'Editar Pokémon' : 'Registrar Pokémon' }}
+        </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+        <form [formGroup]="form" class="formulario">
+            <div class="grid">
+
+                <!-- Nombre con validación dinámica y asíncrona -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre</mat-label>
+                    <input matInput formControlName="nombre" placeholder="Ej. Pikachu">
+                    <mat-error *ngIf="form.get('nombre')?.invalid">
+                        {{ obtenerErrorNombre() }}
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Selección de Tipo -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Tipo</mat-label>
+                    <mat-select formControlName="tipo" panelClass="select-tipo-panel">
+                        <mat-option *ngFor="let t of tiposPokemon" [value]="t">
+                            {{ t }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="form.get('tipo')?.hasError('required')">
+                        Debes seleccionar un tipo.
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Nivel (Min 1 - Max 100) -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Nivel</mat-label>
+                    <input type="number" matInput formControlName="nivel" min="1" max="100">
+                    <mat-error *ngIf="form.get('nivel')?.invalid">
+                        {{ obtenerErrorNivel() }}
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Fecha Captura (no permite fechas futuras con max) -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Fecha de captura</mat-label>
+
+                    <!-- Escuchamos tanto (dateChange) como los cambios nativos -->
+                    <input matInput [matDatepicker]="picker" formControlName="fechaCaptura"
+                        (dateChange)="validarFechaManualmente()">
+
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+
+                    <mat-error *ngIf="form.get('fechaCaptura')?.hasError('required')">
+                        La fecha es obligatoria.
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Slider de HP -->
+                <div class="hp-slider-container">
+                    <div class="hp-header">
+                        <label class="hp-label">HP (Puntos de Vida)</label>
+                        <span class="hp-value">{{ form.get('hp')?.value }} / 100</span>
+                    </div>
+                    <mat-slider min="1" max="100" step="1" discrete class="hp-slider">
+                        <input matSliderThumb formControlName="hp">
+                    </mat-slider>
+                </div>
+
+                <!-- Entrenador -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Entrenador</mat-label>
+                    <mat-select formControlName="entrenadorId">
+                        <mat-option [value]="1">Ash</mat-option>
+                        <mat-option [value]="2">Misty</mat-option>
+                        <mat-option [value]="3">Brock</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="form.get('entrenadorId')?.hasError('required')">
+                        Debes asignar un entrenador.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- Carga de Imagen Obligatoria -->
+            <div class="imagen-section">
+                <label class="upload-label">Imagen del Pokémon *</label>
+
+                <input type="file" #fileInput accept="image/*" (change)="seleccionarImagen($event)" hidden>
+
+                <div class="upload-zone" (click)="fileInput.click()" *ngIf="!imagenPreview">
+                    <span>Haga clic para seleccionar una imagen</span>
+                </div>
+
+                <div class="preview-box" *ngIf="imagenPreview">
+                    <div class="preview-wrapper">
+                        <img [src]="imagenPreview" alt="Vista previa" class="preview-img">
+                        <button type="button" class="btn-quitar-icono" (click)="quitarImagen(fileInput)"
+                            title="Quitar imagen">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error si se intenta enviar sin imagen -->
+                <p class="error-imagen" *ngIf="form.get('imagen')?.touched && form.get('imagen')?.hasError('required')">
+                    La imagen es obligatoria.
+                </p>
+            </div>
+
+            <div class="botones">
+                <button type="button" mat-flat-button class="btn-guardar" (click)="guardar()">
+                    Guardar
+                </button>
+
+                <button mat-stroked-button type="button" class="btn-limpiar" (click)="limpiarFormulario(fileInput)">
+                    Limpiar
+                </button>
+
+                <button mat-stroked-button color="warn" class="btn-cancelar" (click)="cancelar()">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </mat-card-content>
+</mat-card>

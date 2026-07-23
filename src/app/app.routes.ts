@@ -1,3 +1,12 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { PokemonListComponent } from './components/pokemon-list/pokemon-list.component';
+
+export const routes: Routes = [
+
+{
+  path:'',
+  component:PokemonListComponent
+}
+
+];

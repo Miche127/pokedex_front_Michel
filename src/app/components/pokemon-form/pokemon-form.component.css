@@ -1,0 +1,224 @@
+/* Tarjeta Modal - Bordes definidos y mejor separación */
+.pokemon-card {
+  background-color: #16181e !important;
+  color: #f1f5f9 !important;
+  border-radius: 16px;
+  border: 1px solid #2e3440;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  padding: 12px;
+}
+
+mat-card-title {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  border-bottom: 3px solid #ff4757;
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Personalización de Inputs Material */
+::ng-deep .pokemon-card .mat-mdc-form-field {
+  width: 100%;
+}
+
+::ng-deep .pokemon-card .mdc-text-field--outlined {
+  --mdc-outlined-text-field-container-color: #20242f;
+  --mdc-outlined-text-field-outline-color: #383e4e;
+  --mdc-outlined-text-field-focus-outline-color: #2ed573;
+  --mdc-outlined-text-field-label-text-color: #94a3b8;
+  --mdc-outlined-text-field-focus-label-text-color: #2ed573;
+}
+
+::ng-deep .pokemon-card input.mat-mdc-input-element,
+::ng-deep .pokemon-card .mat-mdc-select-value {
+  color: #ffffff !important;
+}
+
+/* --- SECCIÓN IMAGEN REESTRUCTURADA --- */
+.imagen-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload-label {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Botón/Zona de Carga Custom (Sin input nativo feo) */
+.upload-zone {
+  background-color: #20242f;
+  border: 2px dashed #383e4e;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.upload-zone:hover {
+  border-color: #ff4757;
+  color: #ffffff;
+  background-color: #262b38;
+}
+
+.upload-icon {
+  font-size: 18px;
+}
+
+/* Caja de Preview Ajustada (Sin espacio muerto) */
+/* Contenedor principal de la preview (Centrado) */
+.preview-box {
+  background-color: #20242f;
+  border: 1px solid #383e4e;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: center; /* Centra todo horizontalmente */
+  align-items: center;
+}
+
+/* Envoltorio de la imagen para posicionar la "X" flotante */
+.preview-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Imagen Grande y Destacada */
+.preview-img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid #ffcb05;
+  background-color: #16181e;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+/* Botón de Icono "X" flotante en la esquina superior derecha del avatar */
+.btn-quitar-icono {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ff4757;
+  color: #ffffff;
+  border: 2px solid #16181e;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-quitar-icono:hover {
+  background-color: #ff6b81;
+  transform: scale(1.15); /* Efecto pop al pasar el cursor */
+}
+
+/* Botones de Acción */
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-guardar {
+  background-color: #2ed573 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.btn-limpiar {
+  color: #e2e8f0 !important;
+  border-color: #383e4e !important;
+}
+
+.btn-cancelar {
+  color: #ff4757 !important;
+  border-color: #ff4757 !important;
+}
+
+
+
+/* Contenedor del control slider HP */
+.hp-slider-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  min-height: 56px; /* Misma altura aprox que mat-form-field */
+}
+
+.hp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+}
+
+.hp-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.hp-value {
+  color: #10b981; /* Verde vida */
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.hp-slider {
+  width: 100%;
+}
+
+
+.error-imagen {
+  color: #f87171;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+
+.badge-tipo {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+

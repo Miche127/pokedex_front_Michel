@@ -1,0 +1,35 @@
+<div class="dialog-container">
+  <!-- Cabecera e ícono de alerta -->
+  <div class="header-icon">
+    <div class="icon-circle">
+      <mat-icon class="warning-icon">warning_amber</mat-icon>
+    </div>
+  </div>
+
+  <h2 mat-dialog-title class="dialog-title">¿Eliminar Pokémon?</h2>
+
+  <mat-dialog-content class="dialog-content">
+    <p class="dialog-description">
+      Esta acción es permanente. Estás a punto de borrar a:
+    </p>
+
+    <!-- Tarjeta preview del Pokémon -->
+    <div class="pokemon-card-preview" *ngIf="data">
+      <img *ngIf="data.imagen" [src]="data.imagen" [alt]="data.nombre" class="pokemon-avatar">
+      <div class="pokemon-info">
+        <span class="pokemon-name">{{ data.nombre }}</span>
+        <span class="pokemon-details" *ngIf="data.tipo">Tipo: {{ data.tipo }} • Nivel {{ data.nivel }}</span>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button mat-dialog-close class="btn-cancelar">
+      Cancelar
+    </button>
+    <button mat-flat-button color="warn" [mat-dialog-close]="true" class="btn-eliminar">
+      <mat-icon>delete</mat-icon>
+      Eliminar
+    </button>
+  </mat-dialog-actions>
+</div>

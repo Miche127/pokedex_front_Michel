@@ -1,0 +1,296 @@
+/* --- CONTENEDOR PRINCIPAL (TARJETA) --- */
+mat-card {
+  margin: 20px auto;
+  max-width: 1100px; /* Un poco más grande para darle presencia */
+  background-color: #1a1c23 !important;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2a2d37;
+  color: #f1f5f9;
+  overflow: hidden;
+}
+
+mat-card-content {
+  padding: 20px !important;
+}
+
+/* --- BARRA SUPERIOR --- */
+.barra-superior {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+/* --- TABLA BASE --- */
+table {
+  width: 100% !important;
+  table-layout: fixed; /* Fuerza a respetar la proporción de columnas */
+  background-color: transparent;
+  border-collapse: collapse;
+}
+
+/* --- REPARTO PROPORCIONAL Y EQUILIBRADO DE COLUMNAS --- */
+th.mat-column-imagen, td.mat-column-imagen { width: 110px; text-align: center; } /* Más espacio para la imagen */
+th.mat-column-nombre, td.mat-column-nombre { width: 220px; }                     /* Ancho controlado (ya no se estira) */
+th.mat-column-tipo, td.mat-column-tipo { width: 160px; }
+th.mat-column-nivel, td.mat-column-nivel { width: 110px; }
+th.mat-column-entrenador, td.mat-column-entrenador { width: 200px; }
+th.mat-column-acciones, td.mat-column-acciones { width: 120px; text-align: center; }
+
+/* --- ICONOS Y BOTONES --- */
+.barra-superior button mat-icon,
+table button mat-icon {
+  color: white !important;
+}
+
+table button.btn-eliminar mat-icon {
+  color: #ffcb05 !important;
+}
+
+::ng-deep .mat-sort-header-arrow {
+  color: white !important;
+  opacity: 1 !important;
+}
+
+/* --- IMAGEN DEL POKÉMON (MÁS GRANDE Y CON MÁS DETALLE) --- */
+img {
+  width: 56px;  /* Subimos de 38px a 56px */
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid #ffcb05;
+  background-color: #282c37; /* Fondo un poco más claro para contraste */
+  object-fit: contain;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(255, 203, 5, 0.25); /* Glow amarillo */
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 203, 5, 0.5);
+}
+
+/* --- HEADERS DE LA TABLA --- */
+th.mat-mdc-header-cell {
+  background-color: #14161d !important;
+  color: #94a3b8 !important;
+  border: none !important;
+  padding: 4px 8px !important;
+}
+
+/* Fila 1: Títulos de columnas */
+tr.fila-header-principal {
+  height: 38px !important;
+}
+
+tr.fila-header-principal th {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-top: 10px !important;
+}
+
+/* Fila 2: Inputs de filtros (Con la línea roja pegada) */
+tr.fila-header-filtros {
+  height: 44px !important;
+}
+
+tr.fila-header-filtros th.celda-filtro {
+  border-bottom: 3px solid #ff4757 !important;
+  padding-bottom: 8px !important;
+}
+
+/* --- CONFIGURACIÓN DE INPUTS DE FILTRO --- */
+.filtro-input {
+  width: 100%;
+  font-size: 12px;
+  margin: 0 !important;
+}
+
+::ng-deep .filtro-input .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+::ng-deep .filtro-input .mat-mdc-text-field-wrapper {
+  background-color: #242834 !important;
+  border-radius: 6px !important;
+  padding: 0 8px !important;
+  height: 30px !important;
+}
+
+::ng-deep .filtro-input .mat-mdc-form-field-infix {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  min-height: 30px !important;
+}
+
+::ng-deep .filtro-input input.mat-mdc-input-element {
+  color: #e2e8f0 !important;
+  font-size: 12px !important;
+  height: 24px !important;
+}
+
+::ng-deep .filtro-input input.mat-mdc-input-element::placeholder {
+  color: #64748b !important;
+}
+
+/* --- CELDAS DE DATOS (MÁS ALTURA PARA DAR ESPACIO A LA FOTO) --- */
+td.mat-mdc-cell {
+  background-color: #1a1c23;
+  color: #e2e8f0;
+  border-bottom: 1px solid #282c37;
+  font-size: 14px;
+  padding: 6px 10px !important;
+}
+
+tr.mat-mdc-row {
+  height: 68px !important; /* Altura ideal para la foto de 56px */
+}
+
+tr.mat-mdc-row:hover td.mat-mdc-cell {
+  background-color: #222630 !important;
+}
+
+/* --- BOTONES Y PAGINADOR --- */
+button.btn-nuevo {
+  background-color: #ff4757 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sin-registros {
+  text-align: center;
+  padding: 20px;
+  color: #ffcb05;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+::ng-deep .mat-mdc-paginator {
+  background-color: #14161d !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid #282c37;
+}
+
+::ng-deep .mat-mdc-paginator-range-label,
+::ng-deep .mat-mdc-paginator-page-size-label {
+  color: #94a3b8 !important;
+}
+
+
+
+
+::ng-deep .tipo-chip {
+
+    color:white !important;
+    font-weight:600;
+
+    min-width:90px;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    padding:4px 10px;
+
+}
+
+::ng-deep .tipo-fuego {
+    background-color:#F44336 !important;
+    color:white !important;
+}
+
+::ng-deep .tipo-agua {
+    background-color:#2196F3 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-planta {
+    background-color:#4CAF50 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-electrico {
+    background-color:#FBC02D !important;
+    color:black !important;
+}
+
+
+::ng-deep .tipo-hielo {
+    background-color:#4DD0E1 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-roca {
+    background-color:#8D6E63 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-tierra {
+    background-color:#A1887F !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-veneno {
+    background-color:#8E24AA !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-psiquico {
+    background-color:#EC407A !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-fantasma {
+    background-color:#5E35B1 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-dragon {
+    background-color:#3949AB !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-normal {
+    background-color:#9E9E9E !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-volador {
+    background-color:#42A5F5 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-bicho {
+    background-color:#7CB342 !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-lucha {
+    background-color:#BF360C !important;
+    color:white !important;
+}
+
+
+::ng-deep .tipo-default {
+    background-color:#607D8B !important;
+    color:white !important;
+}
